@@ -42,6 +42,19 @@
       color: #222;
       font-weight: 700;
     }
+    .dfp-overview {
+      max-width: 860px;
+      margin: 2.2rem auto 0;
+    }
+    .dfp-overview-video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      border: 1px solid #e5e5e5;
+      background: #f2f5fa;
+    }
     .req-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -202,15 +215,24 @@
           that avoids the trajectory-level credit assignment of diffusion policies in RL fine-tuning.
         </h2>
         <img class="dfp-teaser-img" src="./static/images/teaser.png"
-             alt="Drifting Field Policy teaser: particle x is transported across a Q-value landscape (blue low, red high) toward the top-K high-value actions sampled from the old policy.">
+             alt="Drifting Field Policy teaser: a policy sample is moved across a Q-value landscape (blue low, red high) toward the top-K high-value actions and away from the other policy samples.">
         <p class="dfp-teaser-caption">
           DFP transports the current policy samples
           $\pi_\theta$ across the $Q$-value landscape (blue: low, red: high) toward the
           <span class="topk-dot">top-$K$</span> high-value actions sampled from $\pi_{\mathrm{old}}$,
           following the drifting field
-          $\mathbf{V} = \mathbf{V}_p^{+} - \mathbf{V}_q^{-}$
+          $\mathbf{V}_{P_K,\pi_\theta} = \mathbf{V}_{P_K}^{+} - \mathbf{V}_{\pi_\theta}^{-}$
           &mdash; attraction toward high-$Q$ actions, repulsion from current samples.
         </p>
+        <div class="dfp-overview" id="video">
+          <video class="dfp-overview-video" controls playsinline preload="metadata"
+                 poster="./static/images/dfp_overview_poster.jpg">
+            <source src="./static/videos/dfp_overview.mp4" type="video/mp4">
+          </video>
+          <p class="dfp-teaser-caption">
+            A one-minute overview of DFP: the problem, the idea, and the results.
+          </p>
+        </div>
       </div>
     </div>
   </div>
