@@ -22,14 +22,6 @@
     .dfp-teaser {
       padding: 0;
     }
-    .dfp-teaser-img {
-      display: block;
-      width: 100%;
-      max-width: 480px;
-      height: auto;
-      margin: 0 auto;
-      border-radius: 8px;
-    }
     .dfp-teaser-caption {
       max-width: 720px;
       margin: 1.1rem auto 0;
@@ -38,13 +30,9 @@
       line-height: 1.6;
       color: #4a4a4a;
     }
-    .dfp-teaser-caption .topk-dot {
-      color: #222;
-      font-weight: 700;
-    }
     .dfp-overview {
-      max-width: 860px;
-      margin: 2.2rem auto 0;
+      max-width: 960px;
+      margin: 1.5rem auto 0;
     }
     .dfp-overview-video {
       display: block;
@@ -54,6 +42,36 @@
       border-radius: 8px;
       border: 1px solid #e5e5e5;
       background: #f2f5fa;
+    }
+    .dfp-update {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 2.2rem;
+      align-items: center;
+      margin-top: 0.75rem;
+    }
+    .dfp-update-steps > p:first-child {
+      margin-top: 0;
+    }
+    .dfp-update-figure {
+      margin: 0;
+    }
+    .dfp-update-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+    .dfp-update-figure figcaption {
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #555;
+      text-align: left;
+    }
+    @media (max-width: 768px) {
+      .dfp-update { grid-template-columns: 1fr; gap: 1.2rem; }
+      .dfp-update-figure { max-width: 360px; margin: 0 auto; }
     }
     .req-grid {
       display: grid;
@@ -214,16 +232,6 @@
           <strong>TL;DR</strong> - <span>Drifting Field Policy (DFP)</span> is a novel one-step generative policy
           that avoids the trajectory-level credit assignment of diffusion policies in RL fine-tuning.
         </h2>
-        <img class="dfp-teaser-img" src="./static/images/teaser.png"
-             alt="Drifting Field Policy teaser: a policy sample is moved across a Q-value landscape (blue low, red high) toward the top-K high-value actions and away from the other policy samples.">
-        <p class="dfp-teaser-caption">
-          DFP transports the current policy samples
-          $\pi_\theta$ across the $Q$-value landscape (blue: low, red: high) toward the
-          <span class="topk-dot">top-$K$</span> high-value actions sampled from $\pi_{\mathrm{old}}$,
-          following the drifting field
-          $\mathbf{V}_{P_K,\pi_\theta} = \mathbf{V}_{P_K}^{+} - \mathbf{V}_{\pi_\theta}^{-}$
-          &mdash; attraction toward high-$Q$ actions, repulsion from current samples.
-        </p>
         <div class="dfp-overview" id="video">
           <video class="dfp-overview-video" controls playsinline preload="metadata"
                  poster="./static/images/dfp_overview_poster.jpg">
@@ -474,18 +482,32 @@
               \big\| \hat a - \mathrm{sg}\!\left(\hat a + \mathbf{V}_{P_K,\pi_\theta}(\hat a)\right) \big\|^2.
             $$
           </div>
-          <p>Practically, each update proceeds in four steps:</p>
-          <ol>
-            <li>Sample $N$ candidates from $\pi_{\mathrm{old}}(a\mid s)$</li>
-            <li>Score them with the critic $Q_\phi$</li>
-            <li>Select the top-$K$ high-value actions</li>
-            <li>Update $\pi_\theta$ toward the top-$K$ region</li>
-          </ol>
-          <p>
-            In practice, this top-$K$ loss is what we optimize &mdash; effectively behavior
-            cloning on the top-$K$ critic-selected actions, with a bounded approximation error to
-            the ideal update $\mathcal{L}_{\mathrm{PI}}$. (See the paper for more details.)
-          </p>
+          <div class="dfp-update">
+            <div class="dfp-update-steps">
+              <p>Practically, each update proceeds in four steps:</p>
+              <ol>
+                <li>Sample $N$ candidates from $\pi_{\mathrm{old}}(a\mid s)$</li>
+                <li>Score them with the critic $Q_\phi$</li>
+                <li>Select the top-$K$ high-value actions</li>
+                <li>Update $\pi_\theta$ toward the top-$K$ region</li>
+              </ol>
+              <p>
+                In practice, this top-$K$ loss is what we optimize &mdash; effectively behavior
+                cloning on the top-$K$ critic-selected actions, with a bounded approximation error to
+                the ideal update $\mathcal{L}_{\mathrm{PI}}$. (See the paper for more details.)
+              </p>
+            </div>
+            <figure class="dfp-update-figure">
+              <img src="./static/images/teaser.png"
+                   alt="One DFP update in a 2D action space: a policy sample is moved across a Q-value landscape (blue low, red high) toward the top-K high-value actions and away from the other policy samples.">
+              <figcaption>
+                <strong>One DFP update in a 2D action space</strong> (blue: low $Q$, red: high $Q$).
+                The critic $Q_\phi$ selects the top-$K$ policy samples as $P_K$, and
+                $\mathbf{V}_{P_K,\pi_\theta}$ moves $\hat a$ toward $P_K$ and away from the
+                other samples of $\pi_\theta$.
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </div>
